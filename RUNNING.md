@@ -113,9 +113,16 @@ SCL 会把高反照率屋面误判为云（class 8/9）—— 又是把目标本
 ✅ 管线端到端跑通：STAC 检索 → 载入 → 谐一化 → 质控 → 指标 → CSV/图/quicklook
 ✅ Mount Pleasant 2022-01 起有 123 景可用
 ✅ 掩膜在 albedo 模式下能落到真实建筑体块上
-✅ **Mount Pleasant 的 AOI 已收窄到 parcel**（2026-07-27，32 块 Microsoft 地块，
-   2,102 ac，与报道的「约 2,000 ac」吻合）。`provisional=False`，
-   7/28 的运行已用这个多边形。**本节此前写着「AOI 未收窄」，那条已过期。**
+✅ **Mount Pleasant 的 parcel AOI 已核定并落盘**（32 块 Microsoft 地块，2,102 ac，
+   与报道的「约 2,000 ac」吻合），`config.py` 里 `provisional=False`，
+   `run_site.py` 里的多边形裁剪已实现（`aoi_mask` + `qmask & aoi`）
+
+❌ **但这个多边形一次都没有真正跑过。** `data/` 下现有的 CSV 和图产于 7/28 20:00，
+   而裁剪代码是 7/29 01:04 才加的。证据：`built_area.png` 的脚注写着
+   "Provisional AOI (bounding box from street address)"，这个字符串在当前
+   `run_site.py` 里已不存在；quicklook 上掩膜落在整个镇子的零售屋顶和路口上。
+   **现有一切数字都是 5 km 方框的结果，不是 Microsoft 地块的结果，不可引用。**
+   下一次运行会同时改变 AOI 和代码两个变量，所以旧数字和新数字之间不存在可比性
 
 ❌ **其余 4 站的 AOI 仍是方框**，`provisional=True`。New Albany 风险最高
 ❌ **阈值未标定** —— Mount Pleasant 当前季度序列仍在 33–96 ha 之间三倍摆动，

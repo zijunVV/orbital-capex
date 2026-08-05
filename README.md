@@ -50,13 +50,14 @@ Mount Pleasant 的 AOI 来自 Racine County 税务地块服务，按业主名查
 
 - 5 个站点地址核定，每个都有公开来源
 - 归属口径收窄。Abilene（Crusoe/Oracle 体系）和 Memphis（xAI，且是厂房改造）不进聚合，前者作方法验证站，后者作反例站，专门用来暴露 M1 的失效边界
-- Mount Pleasant 的 AOI 已确认到 parcel 级
+- Mount Pleasant 的 AOI 已确认到 parcel 级，多边形裁剪已在管线里实现
 - 管线端到端跑通：STAC 检索、载入、谐一化、质控、指标、CSV 与 quicklook
 
 未完成：
 
+- **parcel 多边形尚未真正跑过一次。** 现存的中间结果产于裁剪代码写完之前，测的是 5 km 方框内的所有亮屋面，把整个镇子、住宅区和农田都算了进去，不是 Microsoft 地块。这些数字不构成结果，也不应被引用
 - 其余 4 站的 AOI 仍是由地址推得的方框，`provisional=True`。New Albany 风险最高，同县还有 Microsoft 和 Google 的地块
-- 阈值未标定。Mount Pleasant 现有序列仍有三倍幅度的季节性摆动，而建成面积不应该有季节性
+- 阈值未标定。方框口径下的季度序列有三倍幅度的季节性摆动，而建成面积不应该有季节性
 - 尚无任何提交的预测
 
 因为聚合站点目前只覆盖 MSFT 和 META，核心命题已相应收窄为对照这两家合计 capex，而不是四大合计。GOOGL 和 AMZN 需另加站点。
