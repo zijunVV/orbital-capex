@@ -1,0 +1,9 @@
+data/
+*.tif
+*.tiff
+*.nc
+.ipynb_checkpoints/
+__pycache__/
+.env
+.venv/
+.DS_Store
